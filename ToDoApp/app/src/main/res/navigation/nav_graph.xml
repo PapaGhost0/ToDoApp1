@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mainFragment">
+
+    <fragment
+        android:id="@+id/mainFragment"
+        android:name="com.example.todolist.ui.MainFragment"
+        android:label="Main" >
+        <action
+            android:id="@+id/action_main_to_lists"
+            app:destination="@id/listsFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/listsFragment"
+        android:name="com.example.todolist.ui.ListsFragment"
+        android:label="Lists" >
+        <action
+            android:id="@+id/action_lists_to_tasks"
+            app:destination="@id/tasksFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/tasksFragment"
+        android:name="com.example.todolist.ui.TasksFragment"
+        android:label="Tasks">
+        <argument
+            android:name="listId"
+            app:argType="long"/>
+    </fragment>
+
+</navigation>
